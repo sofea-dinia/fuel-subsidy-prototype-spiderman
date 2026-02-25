@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Attendant POS system</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+            <h1> Batu Gajah Station Fuel Subsidy Verification </h1>
+ 
+            <label> Enter MyKad Number :</label><br>
+            <input type="text" id="mykadInput">
+            
+            <button class="other" onclick="clearForm()">Clear</button>
+            <button class="other" onclick="resetForm()">Reset</button><br><br>
+            
+        
+            <button class="scan" onclick="simulateScan()">Scan QR Code</button><br><br>
+            <button onclick="checkEligibility()">Check Eligibility</button><br><br>
+
+            
+
+
+            <p id="result"></p>
+
+            
+
+            <h2>Transaction History</h2>
+            <ul id="transactionList"></ul>
+
+            <button onclick="resetDemoData()">Reset Demo Data</button>
+
+
+            <script src="app.js"></script>
+
+    </body> 
+</html>

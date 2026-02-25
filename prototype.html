@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Attendant POS system
+        </title>
+        <body>
+            <h1> Fuel Subsidy Verification </h1>
+ 
+            <label> Enter MyKad Number :</label><br>
+            <input type="text" id="mykadInput"><br><br>  
+            
+
+            <button onclick="checkEligibility()">Check Eligibility</button>
+
+            <p id="result"></p>
+
+            <script>
+                //simulated transaction database
+                const transactions = [{ mykad: '050923102052', station: 'Gopeng', time: new Date('2025-11-24T21:54:00') },
+                                    { mykad: '050923102052', station: 'Tronoh', time: new Date('2025-11-24T21:30:00') },]
+              
+                function getDistance(station1, station2) {
+                    const distances = {
+                        'Gopeng-BatuGajah': 50,
+                        'BatuGajah-Gopeng': 50,
+                        'Gopeng-Tronoh': 150,
+                        'Tronoh-Gopeng': 150,
+                        'BatuGajah-Tronoh': 120,
+                        'Tronoh-BatuGajah': 120,
+                    };
+                    if (station1 === station2) return 0;
+                    return distances[`${station1}-${station2}`] || 9999;
+                    }
+
+                function checkFraud(newMyKad, newStation, newTime){
+                    for(const txn of transactions){
+                        if(txn.mykad === newMyKad){
+                            
+                            const distance = getDistance(txn.station,newStation);
+                            const timeDiff=Math.abs(newTime-txn.time)/(1000*60*60); //time difference in hours
+
+                            if(distance>100 && timeDiff<1){
+                                return true; //fraud detected
+                            }
+   
+                        }
+                    }
+                    return false; //no fraud detected
+                }
+
+                //simulated ic database
+                const eligibleMyKads = ['050923102052', '050221030525', '920303030303'];
+                //function to check eligibility
+                function checkEligibility() {
+                    //get input value
+                    const mykad=document.getElementById('mykadInput').value.trim();
+                    //set current station and time (you can change station as needed)
+                    const currentStation = 'Gopeng';
+                    const currentTime = new Date();
+                    //check for fraus first
+                    if(checkFraud(mykad, currentStation, currentTime)){
+                        document.getElementById('result').textContent= "Fraud detected! Transaction denied.";
+                        document.getElementById('result').style.color='red';
+                    }
+                    else{
+                        //check if mykad is in eligible list
+                        if(eligibleMyKads.includes(mykad)){
+                            document.getElementById('result').textContent= "Eligible for fuel subsidy price";
+                            document.getElementById('result').style.color='green';
+
+                            //add this to transaction history list
+                            transactions.push({ mykad: mykad, station: currentStation, time: currentTime });
+                        } else {
+                            document.getElementById('result').textContent= "Not eligible for fuel subsidy price";
+                            document.getElementById('result').style.color='red';
+                        }
+                    }   
+                }
+            </script>
+        </body>
+    </head>
+</html>
